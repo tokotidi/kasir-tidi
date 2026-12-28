@@ -111,4 +111,5 @@ if(await tulis(()=>sb.from('barang').upsert(d.barang.map(x=>({id:x.id,nama:x.n,h
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
 $('pw').onkeydown=e=>{if(e.key=='Enter')masuk()};
 try{const u=localStorage.getItem('tidi_ingat');if(u){$('uid').value=u;$('cid').value='TIDI';$('ingat').checked=true}}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem('tidi_sesi')||'null');const _m=masuk,_k=keluar;masuk=async()=>{await _m();if(user)localStorage.setItem('tidi_sesi',JSON.stringify({u:user.u,r:user.r,p:pass}))};keluar=()=>{localStorage.removeItem('tidi_sesi');_k()};if(s&&s.u&&s.p){$('uid').value=s.u;$('pw').value=s.p;$('cid').value='TIDI';masuk()}}catch(e){}
 </script></body></html>
