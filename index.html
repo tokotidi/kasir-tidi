@@ -1503,7 +1503,7 @@ function cepat(n){const t=total();if(n==1){$('uang').value=Math.max(0,t-nilai()[
 pilih=function(j){saring=j;if(hal!='pos')return V[hal]();const ids=['cari','uang','bq','bf','plg'],v=ids.map(i=>$(i).value);V.pos();ids.forEach((i,n)=>$(i).value=v[n]);daftar();hitung()};
 function cekBayar(){const[a,q,f]=nilai(),t=total();if(!cart.length)return toast('Keranjang masih kosong'),null;if(q+f>t)return toast('QRIS + Transfer melebihi total'),null;if(a+q+f<t)return toast('Sisa yang belum dibayar '+rp(t-a-q-f)),null;return{a,q,f,t}}
 function simpanJual({a,q,f,t}){const net=t-q-f,jenis=[['tunai',net],['qris',q],['transfer',f]].filter(x=>x[1]>0),p=db.plg.find(x=>x.id==$('plg').value),
-x={id:crypto.randomUUID(),waktu:new Date().toISOString(),kasir:user.u,shift:aktif?aktif.no:null,shift_id:aktif?aktif.id:null,pelanggan_id:p?p.id:null,pelanggan_nama:p?p.n:'Umum',total:t,uang:a+q+f,metode:jenis.length>1?'campuran':(jenis[0]||['tunai'])[0],bayar_tunai:net,bayar_qris:q,bayar_transfer:f,item:cart.map(c=>{const b=brg(c.id);return{id:c.id,n:b.n,q:c.q,j:b.j}})};
+x={id:crypto.randomUUID(),waktu:new Date().toISOString(),kasir:user.u,shift:aktif?aktif.no:null,shift_id:aktif?aktif.id:null,pelanggan_id:p?p.id:null,pelanggan_nama:p?p.n:'Umum',total:t,uang:a+q+f,metode:jenis.length>1?'campuran':(jenis[0]||['tunai'])[0],bayar_tunai:net,bayar_qris:q,bayar_transfer:f,item:cart.map(c=>{const b=brg(c.id),v=sat(c.id,c.u);return{id:c.id,n:b.n,q:c.q,j:+v.harga,u:v.nama,isi:v.isi}})};
 db.antre.push(x);terapkan(x);simpan();cart=[];V.pos();struk(x.id);sinkron()}
 let bayarQr=null;
 bayar=function(){const d=cekBayar();if(!d)return;if(!d.q)return simpanJual(d);if(!db.qris)return toast('QRIS belum diatur, hubungi kantor');
